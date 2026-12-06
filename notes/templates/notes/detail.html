@@ -1,0 +1,9 @@
+<h1>{{ note.title }}</h1>
+
+{% comment %} FLAW (A7 XSS): body is rendered with |safe, so HTML/JS inside it runs {% endcomment %}
+<p>{{ note.body|safe }}</p>
+
+{% comment %} FIX (A7 XSS): remove |safe so Django escapes {% endcomment %}
+{% comment %} <p>{{ note.body }}</p> {% endcomment %}
+
+<a href="/">back</a>

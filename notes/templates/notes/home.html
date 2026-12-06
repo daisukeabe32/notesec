@@ -1,0 +1,23 @@
+<h1>Notes</h1>
+
+{% if user.is_authenticated %}
+  <p>Logged in as {{ user.username }}</p>
+  <p><a href="/note/new/">New note</a></p>
+  <form method="POST" action="/accounts/logout/">
+    {% csrf_token %}
+    <button type="submit">Logout</button>
+  </form>
+{% else %}
+  <p><a href="/accounts/login/">Login</a> | <a href="/signup/">Sign up</a></p>
+{% endif %}
+
+<form action="/search/" method="GET">
+  <input type="text" name="q">
+  <input type="submit" value="Search">
+</form>
+
+<ul>
+{% for note in notes %}
+  <li><a href="/note/{{ note.id }}/">{{ note.title }}</a></li>
+{% endfor %}
+</ul>

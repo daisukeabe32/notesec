@@ -1,0 +1,9 @@
+<h1>New note</h1>
+<form method="post">
+  {% csrf_token %}
+  <p>Title: <input type="text" name="title"></p>
+  <p>Body:<br><textarea name="body"></textarea></p>
+  <p><label><input type="checkbox" name="is_public"> Public</label></p>
+  <button type="submit">Save</button>
+</form>
+<p><a href="/">back</a></p>
