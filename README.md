@@ -24,7 +24,7 @@ Source: T10 OWASP Top 10 Application Security Risks – 2017(https://wiki.owasp.
 ---------------------------------------------------------------------------------
 
 FLAW 1: A5.2017 – Broken Access Control
-LINK: notes/views.py  L16, L19-20
+LINK: [notes/views.py](https://github.com/daisukeabe32/notesec/blob/main/notes/views.py#L16-L21)
 
 @PROBLEM
 detail() returns notes only by params in URLs, so they are not checking whether the one who is accessing is the owner of the note nor whether the note is public.
@@ -43,7 +43,7 @@ An example is in the screenshot: by setting "note/5" at the end of the URL, an a
 ---------------------------------------------------------------------------------------------------------------------------------
 
 FLAW 2: A1.2017 – SQL Injection
-LINK: notes/views.py  L28, L31
+LINK: [notes/views.py](https://github.com/daisukeabe32/notesec/blob/main/notes/views.py#L28-L32)
 
 @PROBLEM
 The app is opening its window to db for everyone, which is serious defect of the app as db is the core of the data in the app and it's like exposing your sensitive heart out of your shell. The engineer who built the app might intend that param q can work as a param properly if one sets as "LIKE '%" + q + "%'")".
@@ -66,7 +66,7 @@ In detail: put a %s placeholder in the SQL query and handle the search pattern a
 
 
 FLAW 3: A7.2017 – Cross-Site Scripting (XSS)
-LINK: notes/templates/notes/detail.html  L4, L7
+LINK: [notes/templates/notes/detail.html](https://github.com/daisukeabe32/notesec/blob/main/notes/templates/notes/detail.html#L3-L7)
 
 @PROBLEM
 detail.html is showing the body by {{ note.body|safe }}. This is a simple and intentional flaw. Django has a built-in immune system for preventing XSS, but I intentionally turned it off by adding |safe at the end of note.body.
@@ -87,7 +87,7 @@ Django's default auto-escaping will convert special HTML characters, such as < a
 
 
 FLAW 4: A6.2017 – Security Misconfiguration
-LINK: config/settings.py  L27-33
+LINK: [config/settings.py](https://github.com/daisukeabe32/notesec/blob/main/config/settings.py#L27-L32)
 
 @PROBLEM
 This is leaking of information. The application runs with DEBUG=True in settings.py. Debug mode is, as its name shows, for debugging, and for that purpose it shows too much detailed information for random users. As we can see in the screenshot, from Traceback to Metadata, so it can possibly used for reconnaissance. 
@@ -108,7 +108,7 @@ Also, the general lesson from here is the importance of paying attention of the 
 
 
 FLAW 5: A2.2017 – Broken Authentication
-LINK: config/settings.py  L92, L94-108
+LINK: [config/settings.py](https://github.com/daisukeabe32/notesec/blob/main/config/settings.py#L91-L108)
 
 @PROBLEM
 In settings.py, the password strength check is turned off, so that any kind of weak password (e.g. "0000", "password") is allowed. Same as in FLAW3, it is an intentional vulnerability by turning off Django's automated immune system. One might argue that this is just a problem of a user who is not cautious, but actually it can be a more serious issue combined with other parts.
